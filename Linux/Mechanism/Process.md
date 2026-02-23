@@ -1,0 +1,43 @@
+## I. Overview
+- A [[Linux]] [[Process]] is an instance of an executing program, meanwhile a program is a file containing a range of information to construct the process at runtime, which includes
+	- **Binary format identification**: each program file includes metainformation describing the format of the executable file, normally [[ELF]] in [[Linux]].
+	- **Machine languages instructions**: encode the algorithm of the program.
+	- **Program entry-point address**: The location of the instruction at which execution of the program should commence.
+	- **Data**: The file contains value used for initialization of variables.
+	- **Symbol and relocation table**: locations and names of functions and variables within the program, used for variety of purposes, including debugging and run-time symbol resolution (dynamic linking).
+	- **Shared-library and dynamic-linking information**: List the shared libraries that the program needs to use at run-time and the pathname of the dynamic linker should be used to load the libraries.
+	- **Other**
+- Here, we can redefine the process as an abstract entity, defined by  [[Linux/Embedded/Kernel/Kernel|Kernel]], to which system resources are allocated in order to execute a program.
+- From the [[Linux/Embedded/Kernel/Kernel|Kernel]]'s point of view, a process consists of user-space memory containing the program code and variables used for that code, and a range of kernel data structure that maintain information about the state of the process, such as
+	- PID: (`0-299: default processes, 300-32767: user-define processes`)
+	- Virtual memory tables
+	- Table of open file descriptors.
+	- Information related to signal delivery and handling
+	- Process usages and limits
+	- Current working directory.
+## II. Virtual memory management
+![[Pasted image 20251208204159.png]]
+- Each process in an [[OS]] will maintain an virtual memory layout, which is managed by the virtual memory management system, to make efficient use of both the CPU and RAM (physical memory) by exploiting a property that is typical of most program: **locality of reference**.
+	- **Spatial locality**: is the tendency of program to reference memory address that are near those that were recently accessed (because of sequential processing of instructions and sometimes, sequential processing of data structure).
+	- **Temporal locality**: is the tendency of a program to access the same memory addresses in the near future that it has accessed in the recent past (because of loops).
+- The upshot of **locality of reference** is that it is possible to execute a program while maintaining only part of its address space inside of RAM.
+- The virtual memory scheme splits the memory used by each program into small, fixed-size units called `pages`, correspondingly, RAM is divided into a series of `page frames` of the same size.
+	- At any time, only some of the pages of a program need to be resident in physical memory page frames; these `pages` form the so-called `resident set`.
+	- The copies of unused `pages` of the program are maintained in a location called `swap area` - a reversed area of disk space used to supplement the computer's RAM-and loaded into physical memory only as required.
+	- When a process references a page that is not currently resident in physical memory, a `page fault` occurs, at which point the [[Linux/Embedded/Kernel/Kernel|Kernel]] suspends execution of the process while the page is loaded from disk into memory. (normal page size is 4096 bytes)
+- In order to support this organization, the [[Linux/Embedded/Kernel/Kernel|Kernel]] maintains a `page table` for each process, which maps the pages of the virtual memory of the process into the physical memory.
+	- Not all address ranges in the process's virtual memory address space requires page-table entries, since most of the pages are unused.
+	- If a process tries to access an address for which there is no corresponding page-table entry, it receives an `SIGSEV` signal.
+	- A valid range of virtual addresses can change over time, as the [[Linux/Embedded/Kernel/Kernel|Kernel]] allocates and deallocates `pages` for the process
+		- Stack grows downwards beyond limits previously reached.
+		- Dynamic memory allocation/deallocation.
+		- Memory mappings are created using `mmap()` and unmapped using `munmap()`
+- The isolation of virtual address space of a process from the physical address space on RAM is beneficial since
+	- Processes are isolated from each other and from the kernel memory, which prevent interference of memory.
+	- When appropriate, 2 or more processes can share memory together, by the [[Linux/Embedded/Kernel/Kernel|Kernel]] having page table entries in different processes refer to the same pages of RAM
+		- Multiple processes executing on the same program can share a single (read-only) copy of the program code, when multiple program execute the same program file (or load the same shared library).
+		- Processes can use [[Shared Memory]] [[IPC]] 
+	- Page-entry can be marked to indicate that the contents of the corresponding page are readable, writable, executable or some combination of these protections schemes.
+	- Programmer and tools such as compiler and linker, don't need to be concerned with the physical layout of the program in RAM.
+	- The program loads and runs faster, since only a part of the program needs to reside in memory.
+	- More processes can simultaneously be held in RAM, which leads to better CPU utilization, since it increase the likelihood that, at any time, there is at least one process that the CPU can execute.

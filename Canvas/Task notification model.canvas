@@ -1,0 +1,13 @@
+{
+	"nodes":[
+		{"id":"9c6170465190cd9f","type":"text","text":"<div align=\"center\" style=\"background-color:  brown; padding: 6px;\">\nPeripheral RX ISR\n</div>\n\n```\nvTaskNotifyGiveFromISR\n```\n","x":-340,"y":-180,"width":300,"height":140},
+		{"id":"40f2ba9ef8aae65f","type":"text","text":"<div align=\"center\" style=\"background-color:  brown; padding: 6px;\">\nRX data handling task\n</div>\n\n```\nxTaskGetCurrentTaskHandle\n```\n```\nulTaskNotifyTake\n```","x":180,"y":-220,"width":290,"height":220},
+		{"id":"f6a071cac6a56834","x":-760,"y":-140,"width":250,"height":60,"type":"text","text":"<div align=\"center\" style=\"background-color:  brown; padding: 6px;\">\nHardware Manager"},
+		{"id":"8adb6616085ddfd0","x":200,"y":-380,"width":250,"height":89,"type":"text","text":"<div align=\"center\" style=\"background-color:  brown; padding: 6px;\">\nUpper layer protocol processing task\n</div>"}
+	],
+	"edges":[
+		{"id":"3bb490939990fbee","fromNode":"9c6170465190cd9f","fromSide":"right","toNode":"40f2ba9ef8aae65f","toSide":"left","label":"Task notification"},
+		{"id":"cba17a7c724e8a88","fromNode":"f6a071cac6a56834","fromSide":"right","toNode":"9c6170465190cd9f","toSide":"left","label":"Hardware ISR"},
+		{"id":"d4f8a3084350cde1","fromNode":"40f2ba9ef8aae65f","fromSide":"top","toNode":"8adb6616085ddfd0","toSide":"bottom"}
+	]
+}

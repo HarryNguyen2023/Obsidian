@@ -1,0 +1,39 @@
+{
+	"nodes":[
+		{"id":"8dfbe19428115b25","type":"text","text":"==Field Entries==","x":-420,"y":15,"width":160,"height":60,"color":"3"},
+		{"id":"fed202069fd28c3c","type":"text","text":"==Network interface==","x":-100,"y":200,"width":200,"height":60,"color":"3"},
+		{"id":"7ccb57319f1c7782","type":"text","text":"==(Protocol  | Predefined) Trap==","x":260,"y":15,"width":260,"height":60,"color":"3"},
+		{"id":"c96f7b9d5ef7e0ea","type":"text","text":"<div align=\"center\">FEC</div>\n(connected route | unknown destination)","x":-182,"y":0,"width":365,"height":90,"color":"3"},
+		{"id":"118542494c110db3","type":"text","text":"==VOQs & VOQ connectors==","x":-122,"y":-160,"width":245,"height":60,"color":"3"},
+		{"id":"ca1a33209aa9ecd2","type":"text","text":"==CPU interface==","x":-82,"y":-280,"width":165,"height":60,"color":"3"},
+		{"id":"5922a048e742954d","type":"text","text":"==hsl_bcm_pkt_handle==","x":-103,"y":-400,"width":207,"height":60,"color":"3"},
+		{"id":"1dc871e958647134","type":"text","text":"==Validate some packet properties (ifp, size, checksum, ...), divide packets types and send to dedicated handling functions==","x":-180,"y":-560,"width":361,"height":100,"color":"3"},
+		{"id":"bbb6b2541ee06451","type":"text","text":"==Linux Kernel Networking stack==","x":-141,"y":-680,"width":283,"height":60,"color":"6"},
+		{"id":"cabf9aad0aedeb47","type":"text","text":"==HSL helper modules==","x":-103,"y":-800,"width":207,"height":60,"color":"6"},
+		{"id":"45ba5f902fbc7df2","type":"text","text":"==Extract higher protocol data and send to that protocol daemon==","x":-145,"y":-960,"width":291,"height":88,"color":"6"},
+		{"id":"4e2e90be96316822","type":"text","text":"<div align=\"center\">ISISD</div>","x":-290,"y":-1160,"width":145,"height":60,"color":"1"},
+		{"id":"eccf9cd7c4c8b1f0","type":"text","text":"<div align=\"center\">.....</div>","x":-62,"y":-1160,"width":126,"height":60,"color":"1"},
+		{"id":"bb15a7fbe13fbbe0","type":"text","text":"<div align=\"center\">BGPD</div>","x":-520,"y":-1160,"width":146,"height":60,"color":"1"},
+		{"id":"19b337203f80213d","type":"text","text":"<div align=\"center\">ONMD</div>","x":160,"y":-1160,"width":165,"height":60,"color":"1"},
+		{"id":"a5ab3766e9a16c75","type":"text","text":"<div align=\"center\">LDPD</div>","x":420,"y":-1160,"width":145,"height":60,"color":"1"}
+	],
+	"edges":[
+		{"id":"8741a99ecbdb7580","fromNode":"fed202069fd28c3c","fromSide":"top","toNode":"c96f7b9d5ef7e0ea","toSide":"bottom","color":"4"},
+		{"id":"cd284d49dd399b37","fromNode":"fed202069fd28c3c","fromSide":"top","toNode":"8dfbe19428115b25","toSide":"bottom","color":"4"},
+		{"id":"7b6981d53071fbef","fromNode":"fed202069fd28c3c","fromSide":"top","toNode":"7ccb57319f1c7782","toSide":"bottom","color":"4"},
+		{"id":"46e83bbe2972a152","fromNode":"8dfbe19428115b25","fromSide":"top","toNode":"118542494c110db3","toSide":"bottom","color":"4"},
+		{"id":"7f90771debe5c3ca","fromNode":"7ccb57319f1c7782","fromSide":"top","toNode":"118542494c110db3","toSide":"bottom","color":"4"},
+		{"id":"0f8ed02715ee1c6d","fromNode":"c96f7b9d5ef7e0ea","fromSide":"top","toNode":"118542494c110db3","toSide":"bottom","color":"4"},
+		{"id":"6a4a2b007a171d94","fromNode":"118542494c110db3","fromSide":"top","toNode":"ca1a33209aa9ecd2","toSide":"bottom","color":"4"},
+		{"id":"7350a93548c26f97","fromNode":"ca1a33209aa9ecd2","fromSide":"top","toNode":"5922a048e742954d","toSide":"bottom","color":"4"},
+		{"id":"ebf8f6183d656efd","fromNode":"5922a048e742954d","fromSide":"top","toNode":"1dc871e958647134","toSide":"bottom","color":"4"},
+		{"id":"988e6e035d95df19","fromNode":"1dc871e958647134","fromSide":"top","toNode":"bbb6b2541ee06451","toSide":"bottom","color":"4","label":"L3 packet"},
+		{"id":"a8391c4191c7ec2f","fromNode":"bbb6b2541ee06451","fromSide":"top","toNode":"cabf9aad0aedeb47","toSide":"bottom","color":"4"},
+		{"id":"138d8de0b9193310","fromNode":"cabf9aad0aedeb47","fromSide":"top","toNode":"45ba5f902fbc7df2","toSide":"bottom","color":"4"},
+		{"id":"f5f91fdbd10c32a3","fromNode":"45ba5f902fbc7df2","fromSide":"top","toNode":"bb15a7fbe13fbbe0","toSide":"bottom","color":"4"},
+		{"id":"6c8d77e65dd08d71","fromNode":"45ba5f902fbc7df2","fromSide":"top","toNode":"4e2e90be96316822","toSide":"bottom","color":"4"},
+		{"id":"1c6b2e2b8b6516d1","fromNode":"45ba5f902fbc7df2","fromSide":"top","toNode":"eccf9cd7c4c8b1f0","toSide":"bottom","color":"4"},
+		{"id":"c8805d640c613937","fromNode":"45ba5f902fbc7df2","fromSide":"top","toNode":"19b337203f80213d","toSide":"bottom","color":"4"},
+		{"id":"6efaa1a0af129c33","fromNode":"45ba5f902fbc7df2","fromSide":"top","toNode":"a5ab3766e9a16c75","toSide":"bottom","color":"4"}
+	]
+}

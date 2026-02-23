@@ -1,0 +1,49 @@
+## I. Overview
+- The idea of the [[Linux]] [[Build System]] is to automate all of the main steps of the embedded [[Linux]] system, and able to build, from upstream source code, some or all of the following components
+	- [[Toolchain]]
+	- [[Bootloader]]
+	- [[Linux/Embedded/Kernel/Kernel|Kernel]]
+	- [[Root Filesystem]]
+- **Why it must be built from the upstream source code?**
+	- Because we can rebuild it at any time, without external dependencies.
+	- We also have the source code for debugging purpose and we can meet our [[License]] requirements to distribute that to users where necessary.
+- Thus, the [[Build System]] MUST satisfy the following conditions
+	- Download a source from upstream source, either directly from the source code control system or as an archive, and cache it locally.
+	- Apply patches to enable [[Cross-compilation]], fix architecture-dependent bugs, apply local configuration policies and so on.
+	- Build the various components.
+	- Create the staging area and assemble a [[Root Filesystem]].
+	- Create the image in various formats ready to be loaded onto the target machine.
+- Other things that are useful for a [[Build System]]
+	- Add our own packages containing, for example. applications or [[Linux/Embedded/Kernel/Kernel|Kernel]] changes.
+	- Select various [[Root Filesystem]] profiles: large or small, with and without graphics or other features.
+	- **Create a standalone [[SDK]] that we can distribute to other developers so that they don't have to install the complete [[Build System]] on their local machine to be able to work on the same project**.
+	- Track with open source [[License]]s are used by the various packages we have selected.
+	- Allow us to create updates for in-field updating.
+	- Have a user-friendly interface.
+- In all cases, they encapsulate the components of a system into packages, some for the host and some for the target
+	- **Each package is defined by a set of rules to get the source, build it, and install the results in the correct location**.
+	- **There are dependencies between the packages and a build mechanism to resolve the dependencies and build the set of packages required**.
+## II. Build systems
+- Open source [[Build System]] have matured considerably over the last few years
+	- [[Buildroot]]: An easy-to-use system using [[GNU Make]] and [[Kconfig]]
+	- **EmbToolkit**: A simple system for generating [[Root Filesystem]], the only one that supports [[LLVM]]/[[Clang]].
+	- **OpenEmbedded**: A powerful system which is also a core component of the [[Yocto]] project
+	- [[OpenWrt]]: A build tool oriented towards building firmware for wireless routers.
+	- **PTXdist**: An open-source [[Build System]] sponsored by Pengutronix.
+	- **Tizen**: A comprehensive system, which emphasizes on mobile, media and in-vehicle devices.
+	- [[Yocto]]: Extends the **OpenEmbedded** core with configuration layers, tools, and documentation, ==probably the most popular system==.
+## III. Packages format and package managers
+- Mainstream [[Linux]] distribution are, in most cases, constructed from collections of binary (precompiled) packages in either **RPM** or **deb** format.
+	- **RPM** stand for **Red Hat Package Manager** and is used in **Red Hat**, **Suse**, **Fedora** and other distributions based on them.
+	- **Debian**-based distributions, including [[Ubuntu]] and [[Linux]] **Mint**, use the [[Debian]] package manager format, `deb`.
+	- In addition, there is a light-weight format specific to embedded devices known as **Itsy PacKage** format, or `ipk`, which is based on `deb`.
+- **The ability to include a package manager on the device is one of the big differentiations between [[Build System]]**.
+	- Once we have the package manager on the target device, we can have an easy path to deploy new packages to it and to update existing ones.
+## IV. Summary
+- Using a [[Build System]] takes the hard work out of creating an embedded [[Linux]] system, and it is almost always better than had crafting a roll our won system.
+- There is a range of open source [[Build System]] available these days [[Buildroot]] and the [[Yocto]] Project.
+	- [[Buildroot]] is simple and quick, making it as a good choice for fairly simple single-purpose devices: traditional embedded Linux.
+	- [[Yocto]] Project is more complex and flexible, as it is package based, meaning that we have the option to install a package manager and perform updates of individual packages in the field.
+		- The `meta` layer structure makes it easy to extend the metadata and indeed there is good support throughout the community and industry for the [[Yocto]] project.
+		- The downside is that there is a very steep leaning curve, as we should expect it to take several months to become proficient with it, and even then it will sometimes do things that we would not expect.
+- Notice that any devices that we create using these tools will need to be maintained in the filed for a period of time, often many years.

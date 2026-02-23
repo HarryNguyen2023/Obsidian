@@ -1,0 +1,21 @@
+{
+	"nodes":[
+		{"id":"42de8437d013cba1","type":"text","text":"Linked list of callback functions","x":0,"y":160,"width":285,"height":60,"color":"6"},
+		{"id":"fcc46518a3466bb7","type":"text","text":"<div align=\"center\">Loadable module Initialization Phase</div>","x":-225,"y":-220,"width":200,"height":60,"color":"6"},
+		{"id":"1d3b42e4f6601eaa","type":"text","text":"```\nBLOCKING_NOTIFIER_HEAD\n```","x":-267,"y":-120,"width":285,"height":60,"color":"6"},
+		{"id":"cc73f3cecdc6cb7e","type":"text","text":"<div align=\"center\">Kernel module Initialization Phase</div>","x":315,"y":-220,"width":220,"height":60,"color":"3"},
+		{"id":"4745dc4ca6793f82","type":"text","text":"`register_module_notifier`","x":285,"y":-120,"width":281,"height":60,"color":"3"},
+		{"id":"00b7742b4f1d3506","type":"text","text":"User-space calls system call","x":9,"y":0,"width":267,"height":60,"color":"3"},
+		{"id":"fbbe78a323eb6429","type":"text","text":"<div align=\"center\">Callback notification functions</div>","x":-6,"y":340,"width":297,"height":60,"color":"3"},
+		{"id":"935ce78fda01df82","type":"text","text":"<div align=\"center\">Socket</div>","x":-6,"y":480,"width":297,"height":60,"color":"3"}
+	],
+	"edges":[
+		{"id":"75fa4cbfa79ba0f7","fromNode":"fcc46518a3466bb7","fromSide":"bottom","toNode":"1d3b42e4f6601eaa","toSide":"top"},
+		{"id":"fdcdcd5fd4984bfa","fromNode":"cc73f3cecdc6cb7e","fromSide":"bottom","toNode":"4745dc4ca6793f82","toSide":"top"},
+		{"id":"219f250951a8d05f","fromNode":"1d3b42e4f6601eaa","fromSide":"bottom","toNode":"42de8437d013cba1","toSide":"left","color":"4","label":"Init"},
+		{"id":"d40e644b80f8d75e","fromNode":"4745dc4ca6793f82","fromSide":"bottom","toNode":"42de8437d013cba1","toSide":"right","color":"4","label":"Add"},
+		{"id":"aeac53a2ed724e5f","fromNode":"00b7742b4f1d3506","fromSide":"bottom","toNode":"42de8437d013cba1","toSide":"top","color":"4","label":"User-space->Kernel "},
+		{"id":"20d56d6b6b62e5b0","fromNode":"42de8437d013cba1","fromSide":"bottom","toNode":"fbbe78a323eb6429","toSide":"top","color":"4","label":"Kernel -> kernel module"},
+		{"id":"06daa6f8cf5c0f5f","fromNode":"fbbe78a323eb6429","fromSide":"bottom","toNode":"935ce78fda01df82","toSide":"top","label":"Kernel module -> user-space"}
+	]
+}
