@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Linux/Embedded/Startup/Init Program.md",
+                "file": "Linux/Debug/GDB.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Init Program"
+              "title": "GDB"
             }
           }
         ]
@@ -73,7 +73,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "device driver",
+                "query": "Process",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -188,6 +188,15 @@
   },
   "active": "b190b419fd18a2da",
   "lastOpenFiles": [
+    "Images/Pasted image 20260226223154.png",
+    "Linux/Mechanism/Process.md",
+    "Linux/Debug/GDB.md",
+    "Linux/Debug",
+    "Linux/Linux.md",
+    "Images/Pasted image 20260226212824.png",
+    "Linux/Mechanism/Notifier Chain.md",
+    "Linux/Mechanism/System Call.md",
+    "Linux/Embedded/Startup/Init Program.md",
     "Images/Pasted image 20260223221449.png",
     "Images/Pasted image 20260223215811.png",
     "Images/Pasted image 20260223214314.png",
@@ -201,15 +210,12 @@
     "Linux/Embedded/Bootloader/Bootloader.md",
     "Linux/Embedded/Kernel/Kernel.md",
     "Linux/Shell/BusyBox.md",
-    "Linux/Embedded/Startup/Init Program.md",
     "Images/Pasted image 20260223132536.png",
     "Images/Pasted image 20260223132431.png",
     "Images/Pasted image 20260223132427.png",
     "Images/Pasted image 20260223112630.png",
     "Images/Pasted image 20260223112608.png",
     "Images/Pasted image 20260223110219.png",
-    "Images/Pasted image 20260223093136.png",
-    "Images/Pasted image 20260223092113.png",
     "Linux/Embedded/Device Driver/Device Driver.md",
     "Linux/Embedded/Startup",
     "Linux/Embedded/Device Driver",
@@ -222,11 +228,6 @@
     "Linux/Embedded/Storage",
     "Linux/Embedded/Build system/Build System.md",
     "Linux/Embedded/Filesystem/Network Filesystem.md",
-    "Linux/Embedded/Filesystem/Ramdisk.md",
-    "Linux/Embedded/Filesystem/proc and sysfs.md",
-    "Linux/Embedded/Toolchain/Toolchain.md",
-    "Linux/Embedded/Toolchain/crosstool-NG.md",
-    "Linux/Shell/AWK.md",
     "Network Security/License",
     "Network Security/Hash",
     "Network Security/Public key cryptography",
@@ -235,7 +236,6 @@
     "Projects/SBV",
     "Projects",
     "Canvas/Notifier Chain for Loadable Module.canvas",
-    "C++",
     "Canvas/ZebOS packet handling flow.canvas"
   ]
 }

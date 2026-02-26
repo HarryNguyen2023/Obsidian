@@ -1,4 +1,5 @@
 ## I. Overview
+![[Pasted image 20260226212824.png]]
 - A [[Linux]] [[Process]] is an instance of an executing program, meanwhile a program is a file containing a range of information to construct the process at runtime, which includes
 	- **Binary format identification**: each program file includes metainformation describing the format of the executable file, normally [[ELF]] in [[Linux]].
 	- **Machine languages instructions**: encode the algorithm of the program.
@@ -21,7 +22,7 @@
 	- **Spatial locality**: is the tendency of program to reference memory address that are near those that were recently accessed (because of sequential processing of instructions and sometimes, sequential processing of data structure).
 	- **Temporal locality**: is the tendency of a program to access the same memory addresses in the near future that it has accessed in the recent past (because of loops).
 - The upshot of **locality of reference** is that it is possible to execute a program while maintaining only part of its address space inside of RAM.
-- The virtual memory scheme splits the memory used by each program into small, fixed-size units called `pages`, correspondingly, RAM is divided into a series of `page frames` of the same size.
+- The virtual memory scheme splits the memory used by each program into small, fixed-size units called `pages` (`4 KiB`), correspondingly, RAM is divided into a series of `page frames` of the same size.
 	- At any time, only some of the pages of a program need to be resident in physical memory page frames; these `pages` form the so-called `resident set`.
 	- The copies of unused `pages` of the program are maintained in a location called `swap area` - a reversed area of disk space used to supplement the computer's RAM-and loaded into physical memory only as required.
 	- When a process references a page that is not currently resident in physical memory, a `page fault` occurs, at which point the [[Linux/Embedded/Kernel/Kernel|Kernel]] suspends execution of the process while the page is loaded from disk into memory. (normal page size is 4096 bytes)

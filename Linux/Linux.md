@@ -36,9 +36,9 @@
 	- Debugging and optimizing performance
 ## III. Elements of embedded Linux
 - [[Toolchain]]: consists of the [[Compiler]] and other tools needed to create code for your target device.
-- [[Bootloader]]: Necessary to initiate the board and to load and boot the [[Linux]] [[Linux/Embedded/Kernel/Kernel]].
-- [[Linux/Embedded/Kernel/Kernel]]: The heart of the OS, managing the resources and interfacing with the hardware and the user-space applications.
-- [[Root Filesystem]]: Contains the libraries and programs that are run once the [[Linux/Embedded/Kernel/Kernel]] has completed its initialization.
+- [[Bootloader]]: Necessary to initiate the board and to load and boot the [[Linux]] [[Kernel]].
+- [[Kernel]]: The heart of the OS, managing the resources and interfacing with the hardware and the user-space applications.
+- [[Root Filesystem]]: Contains the libraries and programs that are run once the [[Kernel]] has completed its initialization.
 ## IV. License
 - ==Open-source== software, apart from the meaning that you can develop and deploys systems for no charge, you can free to obtain the source code and modify it in any way you see fit and redeploy it in other systems.
 - Open-source [[License]] fall broadly into 2 categories
